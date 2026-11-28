@@ -243,3 +243,7 @@ footer a { color: var(--band-muted); }
   .lightbox .lb-prev { left: 1.25rem; } .lightbox .lb-next { right: 1.25rem; }
   .lightbox img { max-height: calc(100vh - 9rem); }
 }
+
+/* Další fotky v galerii (skryté náhledy, otevírají se v lightboxu) */
+.work-photo[hidden] { display: none; }
+.work-more { position: absolute; right: 0.5rem; bottom: 0.5rem; z-index: 2; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(8, 14, 18, .72); color: #fff; font-size: 0.8rem; font-weight: 700; pointer-events: none; }
