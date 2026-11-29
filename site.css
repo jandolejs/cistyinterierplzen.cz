@@ -247,3 +247,16 @@ footer a { color: var(--band-muted); }
 /* Další fotky v galerii (skryté náhledy, otevírají se v lightboxu) */
 .work-photo[hidden] { display: none; }
 .work-more { position: absolute; right: 0.5rem; bottom: 0.5rem; z-index: 2; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(8, 14, 18, .72); color: #fff; font-size: 0.8rem; font-weight: 700; pointer-events: none; }
+
+/* Popup se slevou při odchodu (site.js) */
+.kupon { border: 0; padding: 0; background: transparent; width: min(26rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); }
+.kupon::backdrop { background: rgba(8, 14, 18, .7); }
+.kupon .order { position: relative; box-shadow: 0 16px 50px rgba(0,0,0,.45); }
+.kupon h3 { font-size: 1.8rem; font-weight: 800; padding-right: 2rem; }
+.kupon .eyebrow { color: var(--signal); }
+.kupon-text { margin: 0; color: var(--band-ink); }
+.kupon-text strong { color: var(--signal); letter-spacing: 0.04em; }
+.kupon .btn { justify-self: stretch; }
+.kupon .kupon-x { position: absolute; top: 0.6rem; right: 0.6rem; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--band-ink); font-size: 1.6rem; line-height: 1; }
+.kupon .kupon-x:hover { background: rgba(255,255,255,.2); }
+.kupon .kupon-no { justify-self: center; background: none; color: var(--band-muted); text-decoration: underline; font-weight: 400; font-size: 0.9rem; padding: 0.25rem; }
