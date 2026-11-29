@@ -58,13 +58,15 @@
   }
 
   // Popup při odchodu z webu: sleva 10 % (KUPON10) za telefon – zavoláme a domluvíme se.
-  // Počítač: myš vyjede nahoru z okna. Mobil: rychlý posun nahoru po delším čtení. Nejvýš 1× za 14 dní, po odeslání už nikdy.
+  // Počítač: myš vyjede nahoru z okna. Mobil: rychlý posun nahoru po delším čtení. Nejvýš 2× za den, po odeslání už nikdy.
   (function () {
-    var KEY = "ci_kupon", DAY = 864e5, COUPON = "KUPON10";
+    var KEY = "ci_kupon", COUPON = "KUPON10";
     if (/^\/objednavka/.test(location.pathname) || !window.HTMLDialogElement) return;
     var st = {};
     try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (err) { /* ignore */ }
-    if (st.done || (st.shown && Date.now() - st.shown < 14 * DAY)) return;
+    var today = new Date().toDateString();
+    if (st.day !== today) { st.day = today; st.count = 0; }
+    if (st.done || st.count >= 2) return;
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) { /* ignore */ } };
     var start = Date.now(), dlg = null, opened = false;
 
@@ -132,7 +134,7 @@
       var other = document.querySelector("dialog[open]");
       if (other) return; // galerie je otevřená
       opened = true;
-      st.shown = Date.now(); save();
+      st.count = (st.count || 0) + 1; save();
       build();
       dlg.showModal();
       if (trigger === "mys") dlg.querySelector("#k-phone").focus(); // na mobilu bez klávesnice hned
@@ -148,8 +150,8 @@
       window.addEventListener("scroll", function () {
         var y = window.scrollY, t = Date.now();
         maxY = Math.max(maxY, y);
-        // rychle nahoru (> 1,5 px/ms) poté, co člověk sjel aspoň o 1,5 obrazovky, a je na stránce aspoň 20 s
-        if (y < lastY && maxY > 1.5 * window.innerHeight && (lastY - y) / Math.max(t - lastT, 1) > 1.5 && t - start > 20000) open("scroll");
+        // rychle nahoru (> 1,5 px/ms) poté, co člověk sjel aspoň o 1,5 obrazovky, a je na stránce aspoň 10 s
+        if (y < lastY && maxY > 1.5 * window.innerHeight && (lastY - y) / Math.max(t - lastT, 1) > 1.5 && t - start > 10000) open("scroll");
         lastY = y; lastT = t;
       }, { passive: true });
     }
